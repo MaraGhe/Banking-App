@@ -1,4 +1,4 @@
-package org.poo.commands.workflow;
+package org.poo.commands.workflow.creating;
 
 import org.poo.commands.Command;
 import org.poo.fileio.CommandInput;

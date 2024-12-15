@@ -3,7 +3,7 @@ package org.poo.people.accounts;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.poo.cards.Card;
+import org.poo.people.cards.Card;
 import org.poo.fileio.CommandInput;
 import org.poo.transactions.Transaction;
 import org.poo.utils.Utils;
@@ -52,13 +52,22 @@ public class Account {
         return out;
     }
 
-    public boolean containsCard(String cardNumber) {
+    public Card getCard(String cardNumber) {
         for (Card card : cards) {
             if (card.getCardNumber().equals(cardNumber)) {
-                return true;
+                return card;
             }
         }
-        return false;
+        return null;
+    }
+
+    @Override
+    public String toString() {
+        String s = IBAN + ": ";
+        for (Card card : cards) {
+            s += card.getCardNumber() + ", ";
+        }
+        return s;
     }
 
     public String getAlias() {

@@ -1,6 +1,6 @@
 package org.poo.people.accounts;
 
-import org.poo.cards.Card;
+import org.poo.people.cards.Card;
 import org.poo.fileio.CommandInput;
 import org.poo.transactions.Transaction;
 

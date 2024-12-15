@@ -1,7 +1,7 @@
-package org.poo.commands.workflow;
+package org.poo.commands.workflow.creating;
 
-import org.poo.cards.Card;
-import org.poo.cards.OneTimeCard;
+import org.poo.people.cards.Card;
+import org.poo.people.cards.OneTimeCard;
 import org.poo.commands.Command;
 import org.poo.people.accounts.Account;
 

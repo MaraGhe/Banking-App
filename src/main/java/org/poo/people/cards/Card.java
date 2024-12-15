@@ -1,4 +1,4 @@
-package org.poo.cards;
+package org.poo.people.cards;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;

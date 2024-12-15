@@ -50,6 +50,15 @@ public class User {
         return out;
     }
 
+    @Override
+    public String toString() {
+        String s = email + ": \n";
+        for (Account account : accounts) {
+            s += "\t" + account.toString() + "\n";
+        }
+        return s;
+    }
+
     public String getFirstName() {
         return firstName;
     }

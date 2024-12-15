@@ -7,6 +7,7 @@ import org.poo.bankdata.Bank;
 import org.poo.checker.Checker;
 import org.poo.checker.CheckerConstants;
 import org.poo.fileio.ObjectInput;
+import org.poo.utils.Utils;
 
 import java.io.File;
 import java.io.IOException;
@@ -75,6 +76,7 @@ public final class Main {
 
         ArrayNode output = objectMapper.createArrayNode();
 
+        Utils.resetRandom();
         Bank bank = new Bank(inputData);
         bank.executeCommands(output, inputData.getCommands());
 

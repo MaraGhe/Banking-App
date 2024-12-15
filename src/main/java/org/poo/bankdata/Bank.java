@@ -2,10 +2,11 @@ package org.poo.bankdata;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.commands.Command;
-import org.poo.commands.Executor;
+import org.poo.commands.CommandHandler;
 import org.poo.fileio.*;
 import org.poo.people.User;
 import org.poo.people.accounts.Account;
+import org.poo.people.cards.Card;
 
 import java.util.ArrayList;
 
@@ -13,7 +14,7 @@ public class Bank {
     ArrayList <User> users;
     ArrayList <ExchangeRate> exchangeRates;
     ArrayList <MerchantGroup> merchantGroups;
-    Executor executor = new Executor(this);
+    CommandHandler commandHandler = new CommandHandler(this);
 
     public Bank(ObjectInput input) {
         this.users = new ArrayList<>();
@@ -51,6 +52,18 @@ public class Bank {
         return null;
     }
 
+    public Account getAccountByCardNumber(String number) {
+        Card card;
+        for (User user : users) {
+            for (Account account : user.getAccounts()) {
+                card = account.getCard(number);
+                if (card != null)
+                    return account;
+            }
+        }
+        return null;
+    }
+
     public boolean UserOwnsAccount(String email, String iban) {
         User user1 = getUserByEmail(email);
         User user2 = getUserByIBAN(iban);
@@ -62,7 +75,7 @@ public class Bank {
     public void executeCommands(ArrayNode output, ArrayList<CommandInput> input) {
         Command command;
         for (CommandInput commandInput : input) {
-            command = executor.createCommand(commandInput, output);
+            command = commandHandler.createCommand(commandInput, output);
             if (command == null) {
                 /// TODO tranzactie eronata
             } else {
