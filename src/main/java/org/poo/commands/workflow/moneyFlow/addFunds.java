@@ -1,9 +1,8 @@
-package org.poo.commands.workflow;
+package org.poo.commands.workflow.moneyFlow;
 
 import org.poo.commands.Command;
 import org.poo.moneyHandling.MoneyHandler;
 import org.poo.moneyHandling.ReceiveOperator;
-import org.poo.people.User;
 import org.poo.people.accounts.Account;
 
 public class addFunds implements Command {
@@ -18,6 +17,6 @@ public class addFunds implements Command {
 
     @Override
     public void execute() {
-        operator.operate(account, amount);
+        account.payOrReceive(operator, amount);
     }
 }

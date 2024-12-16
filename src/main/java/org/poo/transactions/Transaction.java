@@ -1,10 +1,11 @@
 package org.poo.transactions;
 
 
+import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-public abstract class Transaction {
+public class Transaction {
     protected int timestamp;
     protected String description;
 
@@ -14,6 +15,13 @@ public abstract class Transaction {
         out.put("timestamp", timestamp)
                 .put("description", description);
         return out;
+    }
+
+    public Transaction() {}
+
+    public Transaction(int timestamp, String description) {
+        this.timestamp = timestamp;
+        this.description = description;
     }
 
     public int getTimestamp() {

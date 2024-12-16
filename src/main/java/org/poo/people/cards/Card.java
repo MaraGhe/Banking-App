@@ -21,6 +21,8 @@ public class Card {
         return node;
     }
 
+    public void hasBeenUsed() {}
+
     public String getCardNumber() {
         return cardNumber;
     }

@@ -9,24 +9,109 @@ import org.poo.people.accounts.Account;
 import org.poo.people.cards.Card;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 
 public class Bank {
     ArrayList <User> users;
-    ArrayList <ExchangeRate> exchangeRates;
+    Double[][] exchangeRates;
+    LinkedHashMap<String, Integer> currencyNr;
     ArrayList <MerchantGroup> merchantGroups;
     CommandHandler commandHandler = new CommandHandler(this);
 
     public Bank(ObjectInput input) {
         this.users = new ArrayList<>();
-        this.exchangeRates = new ArrayList<>();
         this.merchantGroups = new ArrayList<>();
         for (UserInput userInput : input.getUsers())
             this.users.add(new User(userInput));
-        for (ExchangeInput exchangeInput : input.getExchangeRates())
-            this.exchangeRates.add(new ExchangeRate(exchangeInput));
         if (input.getMerchants() != null)
             for (MerchantInput merchantInput : input.getMerchants())
                 this.merchantGroups.add(new MerchantGroup(merchantInput));
+        if (!input.getExchangeRates().isEmpty())
+            addExchangeRates(input.getExchangeRates());
+    }
+
+    private void addExchangeRates(ArrayList<ExchangeInput> input) {
+        exchangeRates = new Double[input.size() * 2][input.size() * 2];
+        currencyNr = new LinkedHashMap<>();
+        int i, j;
+
+        for (i = 0; i < exchangeRates.length; i++) {
+            for (j = 0; j < exchangeRates.length; j++) {
+                exchangeRates[i][j] = null;
+            }
+            exchangeRates[i][i] = 1.0;
+        }
+
+        i = 0;
+        for (ExchangeInput exchangeInput : input) {
+            String from = exchangeInput.getFrom();
+            String to = exchangeInput.getTo();
+            if (!currencyNr.containsKey(from)) {
+                currencyNr.put(from, i++);
+            }
+            if (!currencyNr.containsKey(to)) {
+                currencyNr.put(to, i++);
+            }
+            exchangeRates[currencyNr.get(from)][currencyNr.get(to)] = exchangeInput.getRate();
+            exchangeRates[currencyNr.get(to)][currencyNr.get(from)] = 1.0 / exchangeInput.getRate();
+            exchangeRates[currencyNr.get(to)][currencyNr.get(to)] = 1.0;
+            exchangeRates[currencyNr.get(from)][currencyNr.get(from)] = 1.0;
+            /*
+            System.out.println("1 " + from + " = " + exchangeRates[currencyNr.get(from)][currencyNr.get(to)] + " " + to);
+            System.out.println("1 " + to + " = " + exchangeRates[currencyNr.get(to)][currencyNr.get(from)] + " " + from);
+             */
+        }
+
+        /*
+        for (String s : currencyNr.keySet()) {
+            System.out.println(s + "  = " + currencyNr.get(s));
+        }
+        */
+        ArrayList<Integer> list = new ArrayList<>();
+        for (i = 0; i < currencyNr.size(); i++) {
+            for (j = 0; j < i; j++) {
+                if (exchangeRates[i][j] == null) {
+                    list.clear();
+                    list.add(i);
+                    exchangeRates[i][j] = computeExchangeRate(i, j, list, currencyNr.size());
+                    exchangeRates[j][i] = 1.0 / exchangeRates[i][j];
+                }
+            }
+        }
+
+        /*
+        System.out.println(currencyNr.size());
+        if (currencyNr.size() == 3) {
+            for (i = 0; i < currencyNr.size(); i++) {
+                System.out.println("Din " + currencyNr.keySet().toArray()[i] + " = " + i + " in:");
+                for (j = 0; j < currencyNr.size(); j++)
+                    System.out.println("\t " + j + " = " + exchangeRates[i][j]);
+            }
+        }
+        */
+    }
+
+    private double computeExchangeRate(int start, int dest, List<Integer> visited, int length) {
+        if (exchangeRates[start][dest] != null) {
+            return exchangeRates[start][dest];
+        }
+        double rate;
+        visited.add(start);
+        for (int i = 0; i < length; i++) {
+            if (i != start && !visited.contains(i) && exchangeRates[start][i] != null) {
+                rate = exchangeRates[start][i] * computeExchangeRate(i, dest, visited, length);
+                if (rate > 0)
+                    return rate;
+            }
+        }
+        visited.removeLast();
+        return 0;
+    }
+
+    public double sumConvert(double sum, String from, String to) {
+        return sum * exchangeRates[currencyNr.get(from)][currencyNr.get(to)];
     }
 
     public User getUserByEmail(String email) {
@@ -64,6 +149,17 @@ public class Bank {
         return null;
     }
 
+    public Card getCardByNumber(String number) {
+        for (User user : users) {
+            for (Account account : user.getAccounts()) {
+                Card card = account.getCard(number);
+                if (card != null)
+                   return card;
+            }
+        }
+        return null;
+    }
+
     public boolean UserOwnsAccount(String email, String iban) {
         User user1 = getUserByEmail(email);
         User user2 = getUserByIBAN(iban);
@@ -90,14 +186,6 @@ public class Bank {
 
     public void setUsers(ArrayList<User> users) {
         this.users = users;
-    }
-
-    public ArrayList<ExchangeRate> getExchangeRates() {
-        return exchangeRates;
-    }
-
-    public void setExchangeRates(ArrayList<ExchangeRate> exchangeRates) {
-        this.exchangeRates = exchangeRates;
     }
 
     public ArrayList<MerchantGroup> getMerchantGroups() {

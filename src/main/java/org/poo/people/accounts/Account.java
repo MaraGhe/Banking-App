@@ -3,6 +3,7 @@ package org.poo.people.accounts;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.poo.moneyHandling.MoneyHandler;
 import org.poo.people.cards.Card;
 import org.poo.fileio.CommandInput;
 import org.poo.transactions.Transaction;
@@ -35,6 +36,14 @@ public class Account {
     public Account (CommandInput input) {
         this(null, Utils.generateIBAN(), 0, input.getCurrency(),
                 input.getAccountType(), new ArrayList<>(), new ArrayList<>());
+    }
+
+    public void addTransaction(Transaction transaction) {
+        transactions.add(transaction);
+    }
+
+    public void payOrReceive(MoneyHandler visitor, double amount) {
+        visitor.operate(this, amount);
     }
 
     public ObjectNode convertJSON() {

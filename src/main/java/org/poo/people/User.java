@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.poo.fileio.UserInput;
 import org.poo.people.accounts.Account;
+import org.poo.people.cards.Card;
 import org.poo.transactions.Transaction;
 import java.util.ArrayList;
 
@@ -25,6 +26,17 @@ public class User {
 
     public User (UserInput input) {
         this(input.getFirstName(), input.getLastName(), input.getEmail(), new ArrayList<>(), new ArrayList<>());
+    }
+
+    public Card getCard(String number) {
+        Card card = null;
+        for (Account account : accounts) {
+            card = account.getCard(number);
+            if (card != null) {
+                break;
+            }
+        }
+        return card;
     }
 
     public ObjectNode convertJSON() {
