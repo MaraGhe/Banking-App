@@ -27,6 +27,8 @@ public class CommandHandler {
     public Command createCommand(CommandInput input, ArrayNode output) {
         User user;
         Account account;
+        Account receiver;
+        Account sender;
         Card card;
         double convertedAmount = 0;
         switch (input.getCommand()) {
@@ -37,16 +39,16 @@ public class CommandHandler {
             case "addAccount":
                 return new addAccount(bank.getUserByEmail(input.getEmail()), input);
             case "addFunds":
-                return new addFunds(bank.getAccountByIBAN(input.getAccount()), input.getAmount());
+                return new addFunds(bank.getAccount(input.getAccount()), input.getAmount());
             case "createCard", "createOneTimeCard":
                 if (!bank.UserOwnsAccount(input.getEmail(), input.getAccount()))
                     return null;
-                return new createCard(bank.getAccountByIBAN(input.getAccount()), input.getCommand());
+                return new createCard(bank.getAccount(input.getAccount()), input.getCommand());
             case "deleteAccount":
                 if (!bank.UserOwnsAccount(input.getEmail(), input.getAccount()))
                     return null;
                 return new deleteAccount(bank.getUserByEmail(input.getEmail()),
-                        bank.getAccountByIBAN(input.getAccount()), output, input.getTimestamp());
+                        bank.getAccount(input.getAccount()), output, input.getTimestamp());
             case "deleteCard":
                 account = bank.getAccountByCardNumber(input.getCardNumber());
                 try {
@@ -56,7 +58,7 @@ public class CommandHandler {
                 }
             case "setMinBalance":
                 return new setMinBalance(bank.getUserByIBAN(input.getAccount()),
-                        bank.getAccountByIBAN(input.getAccount()), input.getMinBalance(), output);
+                        bank.getAccount(input.getAccount()), input.getMinBalance(), output);
             case "checkCardStatus":
                 return new checkCardStatus(bank.getCardByNumber(input.getCardNumber()), output, input.getTimestamp());
             case "payOnline":
@@ -69,11 +71,18 @@ public class CommandHandler {
                     catch (NullPointerException e) {}
                     return new payOnline(account, card, convertedAmount, input.getTimestamp(), output);
             case "sendMoney":
-                    Account sender = bank.getAccountByIBAN(input.getAccount());
-                    Account receiver = bank.getAccountByIBAN(input.getReceiver());
-                    System.out.println(input.getReceiver());
-                    convertedAmount = bank.sumConvert(input.getAmount(), sender.getCurrency(), receiver.getCurrency());
-                    return new sendMoney(sender, receiver, convertedAmount, input.getTimestamp(), input.getDescription());
+                    sender = bank.getAccount(input.getAccount());
+                    receiver = bank.getAccount(input.getReceiver());
+                    try {
+                        convertedAmount = bank.sumConvert(input.getAmount(), sender.getCurrency(), receiver.getCurrency());
+                        if (sender.getBalance() < convertedAmount)
+                            return null;
+                        return new sendMoney(sender, receiver, input.getAmount(),
+                                convertedAmount, input.getTimestamp(), input.getDescription());
+                    } catch (NullPointerException e) {
+                        return null;
+                    }
+
             default:
                 return null;
         }

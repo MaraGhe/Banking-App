@@ -9,7 +9,6 @@ import org.poo.people.accounts.Account;
 import org.poo.people.cards.Card;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 
@@ -129,11 +128,16 @@ public class Bank {
         return null;
     }
 
-    public Account getAccountByIBAN(String iban) {
+    public Account getAccount(String IbanOrAlias) {
         for (User user : users)
-            for (Account account : user.getAccounts())
-                if (account.getIBAN().equals(iban))
+            for (Account account : user.getAccounts()) {
+                if (account.getIBAN().equals(IbanOrAlias))
                     return account;
+                try {
+                    if (account.getAlias().equals(IbanOrAlias))
+                        return account;
+                } catch (Exception e) {}
+            }
         return null;
     }
 
@@ -176,6 +180,7 @@ public class Bank {
                 /// TODO tranzactie eronata
             } else {
                 command.execute();
+
             }
         }
     }

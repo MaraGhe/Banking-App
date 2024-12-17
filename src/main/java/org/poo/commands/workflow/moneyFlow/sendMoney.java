@@ -11,21 +11,27 @@ public class sendMoney implements Command {
     private Account sender;
     private Account receiver;
     private double convertedAmount;
+    private double amount;
     private int timestamp;
     private String description;
 
-    public sendMoney(Account sender, Account receiver, double convertedAmount, int timestamp, String description) {
+    public sendMoney(Account sender, Account receiver, double amount, double convertedAmount, int timestamp, String description) {
         this.sender = sender;
         this.receiver = receiver;
         this.convertedAmount = convertedAmount;
+        this.amount = amount;
+        this.timestamp = timestamp;
+        this.description = description;
     }
 
     @Override
     public void execute() {
         MoneyHandler payOperator = new PayOperator();
         MoneyHandler receiveOperator = new ReceiveOperator();
-        sender.payOrReceive(payOperator, convertedAmount);
+        sender.payOrReceive(payOperator, amount);
         receiver.payOrReceive(receiveOperator, convertedAmount);
         Transaction transaction = new Transaction(timestamp, description);
+        sender.addTransaction(transaction);
+        receiver.addTransaction(transaction);
     }
 }
