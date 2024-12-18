@@ -3,7 +3,7 @@ package org.poo.utils;
 import java.util.Random;
 
 public final class Utils {
-    public Utils() {
+    private Utils() {
         // Checkstyle error free constructor
     }
 

@@ -8,7 +8,7 @@ import org.poo.people.User;
 import org.poo.people.accounts.Account;
 import org.poo.transactions.Transaction;
 
-public class sendMoney implements Command {
+public class SendMoney implements Command {
     private User user1;
     private User user2;
     private Account sender;
@@ -18,8 +18,9 @@ public class sendMoney implements Command {
     private Transaction transaction1;
     private Transaction transaction2;
 
-    public sendMoney(User user1, User user2, Account sender, Account receiver, double amount,
-                     double convertedAmount, Transaction transaction1, Transaction transaction2) {
+    public SendMoney(final User user1, final User user2, final Account sender,
+                     final Account receiver, final double amount, final double convertedAmount,
+                     final Transaction transaction1, final Transaction transaction2) {
         this.user1 = user1;
         this.user2 = user2;
         this.sender = sender;
@@ -31,9 +32,10 @@ public class sendMoney implements Command {
     }
 
     @Override
-    public void execute() {
+    public final void execute() {
         if (sender.getBalance() < amount) {
-            user1.addTransaction(new Transaction(transaction1.getTimestamp(), "Insufficient funds"));
+            user1.addTransaction(new Transaction(transaction1.getTimestamp(),
+                    "Insufficient funds"));
             return;
         }
         MoneyHandler payOperator = new PayOperator();

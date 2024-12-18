@@ -2,17 +2,18 @@ package org.poo.moneyHandling;
 
 import org.poo.people.accounts.Account;
 
-import java.util.List;
+import java.util.ArrayList;
 
 public class ReceiveOperator implements MoneyHandler {
-    public void operate(Account account, double amount) {
+    @Override
+    public final void operate(final Account account, final double amount) {
         account.setBalance(account.getBalance() + amount);
     }
 
     @Override
-    public void operate (List<Account> accounts, double amount) {
-        for (Account account : accounts) {
-            operate(account, amount);
+    public final void operate(final ArrayList<Account> accounts, final ArrayList<Double> amount) {
+        for (int i = 0; i < accounts.size(); i++) {
+            accounts.get(i).setBalance(accounts.get(i).getBalance() - amount.get(i));
         }
     }
 }

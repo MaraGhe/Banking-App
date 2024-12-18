@@ -18,10 +18,10 @@ public class ClassicReport implements Command {
     protected ArrayNode output;
     protected int timestamp;
 
-    public ClassicReport() {}
+    public ClassicReport() { }
 
-    public ClassicReport (int startTimestamp, int endTimestamp, Account account,
-                          User user, ArrayNode output, int timestamp) {
+    public ClassicReport(final int startTimestamp, final int endTimestamp, final Account account,
+                          final User user, final ArrayNode output, final int timestamp) {
         this.startTimestamp = startTimestamp;
         this.endTimestamp = endTimestamp;
         this.account = account;
@@ -30,6 +30,9 @@ public class ClassicReport implements Command {
         this.timestamp = timestamp;
     }
 
+    /**
+     * Prints the report. Overridden by the SpendingsReport class
+     */
     @Override
     public void execute() {
         ObjectMapper mapper = new ObjectMapper();
@@ -41,17 +44,20 @@ public class ClassicReport implements Command {
         } else {
             ArrayList<ObjectNode> transactions = new ArrayList<>();
             int lastTimestamp = -1;
-            for (Transaction transaction : user.getTransactions())
+            for (Transaction transaction : user.getTransactions()) {
                 if (transaction.getTimestamp() >= startTimestamp
                         && transaction.getTimestamp() <= endTimestamp
-                        && transaction.getTimestamp() != lastTimestamp) {
-                    lastTimestamp = transaction.getTimestamp();
+                        && transaction.getTimestamp() != lastTimestamp
+                        && transaction.concernsAccount(account.getIban()) != 0) {
                     if (!account.getAccountType().equals("savings")
-                            || transaction.getDescription().contains("interest"))
+                            || transaction.getDescription().contains("interest")) {
                         transactions.add(transaction.convertJSON());
+                        lastTimestamp = transaction.getTimestamp();
+                    }
                 }
+            }
 
-            accountNode.put("IBAN", account.getIBAN())
+            accountNode.put("IBAN", account.getIban())
                     .put("balance", account.getBalance())
                     .put("currency", account.getCurrency())
                     .putPOJO("transactions", transactions);

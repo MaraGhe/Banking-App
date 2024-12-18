@@ -14,13 +14,19 @@ public class Card {
     protected int timestamp;
     protected boolean exists = true;
 
-    public Card(User user, Account owner) {
+    private static final int WARNING_STATUS_DIFF = 30;
+
+    public Card(final User user, final Account owner) {
         cardNumber = Utils.generateCardNumber();
         status = "active";
         this.user = user;
         this.owner = owner;
     }
 
+    /**
+     * converts the card data into JSON format
+     * @return an ObjectNode with the card information
+     */
     public ObjectNode toJson() {
         if (exists) {
             ObjectMapper mapper = new ObjectMapper();
@@ -32,45 +38,58 @@ public class Card {
         return null;
     }
 
-    public void hasBeenUsed(int timestamp) {
-        this.timestamp = timestamp;
+    /**
+     * OneTimeCards will be deleted and a new OneTimeCard will be created
+     * All Cards will have their timestamp set
+     * (useful for reports and transactions with OneTimeCards)
+     * @param newTimestamp at which the online payment took place
+     */
+    public void hasBeenUsed(final int newTimestamp) {
+        timestamp = newTimestamp;
         updateStatus();
     }
 
+    /**
+     * Updates the Card's status by checking the owner's balance
+     * against its minimum balance
+     */
     public void updateStatus() {
-        if (status.equals("frozen"))
+        if (status.equals("frozen")) {
             return;
+        }
 
-        if (owner.getBalance() <= owner.getMinBalance())
+        if (owner.getBalance() <= owner.getMinBalance()) {
             status = "frozen";
-        else
-            if (owner.getBalance() - owner.getMinBalance() <= 30)
+        } else {
+            if (owner.getBalance() - owner.getMinBalance() <= WARNING_STATUS_DIFF) {
                 status = "warning";
-            else
+            } else {
                 status = "active";
+            }
+        }
     }
 
-    public String getCardNumber() {
+    public final String getCardNumber() {
         return cardNumber;
     }
 
-    public void setCardNumber(String cardNumber) {
+    public final void setCardNumber(final String cardNumber) {
         this.cardNumber = cardNumber;
     }
 
-    public String getStatus() {
+    public final String getStatus() {
         return status;
     }
 
-    public void setStatus(String status) {
+    public final void setStatus(final String status) {
         this.status = status;
     }
 
-    public Account getOwner() {
+    public final Account getOwner() {
         return owner;
     }
 
-    public boolean isExists() {
+    public final boolean isExists() {
         return exists;
     }
 }

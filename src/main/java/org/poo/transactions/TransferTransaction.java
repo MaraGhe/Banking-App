@@ -11,18 +11,19 @@ public class TransferTransaction extends Transaction {
     private String receiverIBAN;
     private String transferType;
 
-    public TransferTransaction(int timestamp, String description, Account sender,
-                               Account receiver, double amount, String currency, String transferType) {
+    public TransferTransaction(final int timestamp, final String description, final Account sender,
+                               final Account receiver, final double amount, final String currency,
+                               final String transferType) {
         super(timestamp, description);
         this.amount = amount;
         this.currency = currency;
-        this.senderIBAN = sender.getIBAN();
-        this.receiverIBAN = receiver.getIBAN();
+        this.senderIBAN = sender.getIban();
+        this.receiverIBAN = receiver.getIban();
         this.transferType = transferType;
     }
 
     @Override
-    public ObjectNode convertJSON() {
+    public final ObjectNode convertJSON() {
         ObjectMapper mapper = new ObjectMapper();
         ObjectNode out = mapper.createObjectNode();
         out.put("timestamp", timestamp)
@@ -32,5 +33,13 @@ public class TransferTransaction extends Transaction {
                 .put("senderIBAN", senderIBAN)
                 .put("transferType", transferType);
         return out;
+    }
+
+    @Override
+    public final int concernsAccount(final String iban) {
+        if (iban.equals(senderIBAN) || iban.equals(receiverIBAN)) {
+            return 1;
+        }
+        return 0;
     }
 }

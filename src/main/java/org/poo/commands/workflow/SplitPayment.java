@@ -10,14 +10,15 @@ import org.poo.transactions.SplitPayTransaction;
 
 import java.util.ArrayList;
 
-public class splitPayment implements Command {
-    private ArrayList <User> users;
-    private ArrayList <Account> accounts;
-    private ArrayList <Double> amounts;
+public class SplitPayment implements Command {
+    private ArrayList<User> users;
+    private ArrayList<Account> accounts;
+    private ArrayList<Double> amounts;
     private ArrayList<SplitPayTransaction> transactions;
 
-    public splitPayment(ArrayList <User> users, ArrayList<Account> accounts,
-                        ArrayList <Double> amounts, ArrayList<SplitPayTransaction> transactions) {
+    public SplitPayment(final ArrayList<User> users,
+                        final ArrayList<Account> accounts, final ArrayList<Double> amounts,
+                        final ArrayList<SplitPayTransaction> transactions) {
         this.users = users;
         this.accounts = accounts;
         this.amounts = amounts;
@@ -25,7 +26,7 @@ public class splitPayment implements Command {
     }
 
     @Override
-    public void execute() {
+    public final void execute() {
         boolean fail = false;
         for (int i = accounts.size() - 1; i >= 0 && !fail; i--) {
             Account account = accounts.get(i);
@@ -34,7 +35,8 @@ public class splitPayment implements Command {
                 fail = true;
                 for (int j = 0; j < users.size(); j++) {
                     users.get(j).addTransaction(new SplitPayErrorTransaction(transactions.get(j),
-                            "Account " + account.getIBAN() + " has insufficient funds for a split payment."));
+                            "Account " + account.getIban()
+                                    + " has insufficient funds for a split payment."));
                 }
             }
         }
@@ -45,8 +47,8 @@ public class splitPayment implements Command {
                 users.get(i).addTransaction(transactions.get(i));
                 Account account = accounts.get(i);
                 double amount = amounts.get(i);
-                account.payOrReceive(paymentOperator, amount);
             }
+            paymentOperator.operate(accounts, amounts);
         }
     }
 }

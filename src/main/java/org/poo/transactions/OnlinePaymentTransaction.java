@@ -7,15 +7,15 @@ public class OnlinePaymentTransaction extends Transaction {
     private double amount;
     private String merchant;
 
-    public OnlinePaymentTransaction(int timestamp, String description,
-                                    double amount, String merchant) {
+    public OnlinePaymentTransaction(final int timestamp, final String description,
+                                    final double amount, final String merchant) {
         super(timestamp, description);
         this.amount = amount;
         this.merchant = merchant;
     }
 
     @Override
-    public ObjectNode convertJSON() {
+    public final ObjectNode convertJSON() {
         ObjectMapper mapper = new ObjectMapper();
         ObjectNode out = mapper.createObjectNode();
         out.put("timestamp", timestamp)
@@ -25,11 +25,11 @@ public class OnlinePaymentTransaction extends Transaction {
         return out;
     }
 
-    public double getAmount() {
+    public final double getAmount() {
         return amount;
     }
 
-    public String getMerchant() {
+    public final String getMerchant() {
         return merchant;
     }
 }

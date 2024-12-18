@@ -1,34 +1,32 @@
 package org.poo.people.cards;
 
-import org.poo.commands.workflow.createCard;
 import org.poo.people.User;
 import org.poo.people.accounts.Account;
 import org.poo.transactions.CreateCardTransaction;
-import org.poo.transactions.Transaction;
 
 public class OneTimeCard extends Card {
-    public OneTimeCard(User user, Account owner) {
+    public OneTimeCard(final User user, final Account owner) {
         super(user, owner);
     }
 
     @Override
-    public void hasBeenUsed(int timestamp) {
+    public final void hasBeenUsed(final int timestamp) {
         status = "frozen";
         exists = false;
         this.timestamp = timestamp;
 
         CreateCardTransaction transaction;
 
-        transaction = new CreateCardTransaction (timestamp, "The card has been destroyed",
-                owner.getIBAN(), cardNumber, user.getEmail());
+        transaction = new CreateCardTransaction(timestamp, "The card has been destroyed",
+                owner.getIban(), cardNumber, user.getEmail());
         user.addTransaction(transaction);
 
         OneTimeCard newCard = new OneTimeCard(user, owner);
         owner.getCards().add(newCard);
         owner.getCards().remove(this);
 
-        transaction = new CreateCardTransaction (timestamp, "New card created",
-                owner.getIBAN(), newCard.getCardNumber(), user.getEmail());
+        transaction = new CreateCardTransaction(timestamp, "New card created",
+                owner.getIban(), newCard.getCardNumber(), user.getEmail());
         user.addTransaction(transaction);
     }
 }

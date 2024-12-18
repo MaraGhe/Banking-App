@@ -16,8 +16,8 @@ public class User {
     private ArrayList<Account> accounts;
     private ArrayList<Transaction> transactions;
 
-    public User(String firstName, String lastName, String email,
-                ArrayList<Account> accounts, ArrayList<Transaction> transactions) {
+    public User(final String firstName, final String lastName, final String email,
+                final ArrayList<Account> accounts, final ArrayList<Transaction> transactions) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -25,15 +25,25 @@ public class User {
         this.transactions = transactions;
     }
 
-    public User (UserInput input) {
-        this(input.getFirstName(), input.getLastName(), input.getEmail(), new ArrayList<>(), new ArrayList<>());
+    public User(final UserInput input) {
+        this(input.getFirstName(), input.getLastName(), input.getEmail(),
+                new ArrayList<>(), new ArrayList<>());
     }
 
-    public void addTransaction(Transaction transaction) {
+    /**
+     * Adds a transaction to the user's list of transactions
+     * @param transaction to be added
+     */
+    public final void addTransaction(final Transaction transaction) {
         transactions.add(transaction);
     }
 
-    public Card getCard(String number) {
+    /**
+     * Finds a specific card
+     * @param number of the card to be found
+     * @return the found Card or null if it couldn't be found
+     */
+    public Card getCard(final String number) {
         Card card = null;
         for (Account account : accounts) {
             card = account.getCard(number);
@@ -44,6 +54,10 @@ public class User {
         return card;
     }
 
+    /**
+     * Converts all data into an object that can be added to the output file
+     * @return an ObjectNode with all the user information
+     */
     public ObjectNode convertJSON() {
         ObjectMapper mapper = new ObjectMapper();
         ObjectNode out = mapper.createObjectNode();
@@ -58,6 +72,10 @@ public class User {
         return out;
     }
 
+    /**
+     * Converts all transaction data into an object that can be added to the output file
+     * @return an ArrayNode with information on each transaction
+     */
     public ArrayNode getTransactionsJSON() {
         ObjectMapper mapper = new ObjectMapper();
         ArrayNode out = mapper.createArrayNode();
@@ -67,52 +85,19 @@ public class User {
         return out;
     }
 
-    @Override
-    public String toString() {
-        String s = email + ": \n";
-        for (Account account : accounts) {
-            s += "\t" + account.toString() + "\n";
-        }
-        return s;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getEmail() {
+    public final String getEmail() {
         return email;
     }
 
-    public void setEmail(String email) {
+    public final void setEmail(final String email) {
         this.email = email;
     }
 
-    public ArrayList<Account> getAccounts() {
+    public final ArrayList<Account> getAccounts() {
         return accounts;
     }
 
-    public void setAccounts(ArrayList<Account> accounts) {
-        this.accounts = accounts;
-    }
-
-    public ArrayList<Transaction> getTransactions() {
+    public final ArrayList<Transaction> getTransactions() {
         return transactions;
-    }
-
-    public void setTransactions(ArrayList<Transaction> transactions) {
-        this.transactions = transactions;
     }
 }

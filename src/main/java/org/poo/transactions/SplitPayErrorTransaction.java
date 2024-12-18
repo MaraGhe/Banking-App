@@ -6,7 +6,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 public class SplitPayErrorTransaction extends SplitPayTransaction {
     private String error;
 
-    public SplitPayErrorTransaction(SplitPayTransaction transaction, String error) {
+    public SplitPayErrorTransaction(final SplitPayTransaction transaction, final String error) {
         timestamp = transaction.getTimestamp();
         description = transaction.getDescription();
         setAmount(transaction.getAmount());
@@ -16,7 +16,7 @@ public class SplitPayErrorTransaction extends SplitPayTransaction {
     }
 
     @Override
-    public ObjectNode convertJSON() {
+    public final ObjectNode convertJSON() {
         ObjectMapper mapper = new ObjectMapper();
         ObjectNode out = mapper.createObjectNode();
         out.put("timestamp", timestamp)

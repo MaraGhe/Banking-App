@@ -15,20 +15,20 @@ import java.util.ArrayList;
 
 public class Account {
     private String alias;
-    private String IBAN;
+    private String iban;
     private double balance;
     private String currency;
     private String accountType;
     private double minBalance;
     private ArrayList<Card> cards;
-    private ArrayList<OnlinePaymentTransaction> onlinePayments = new ArrayList<>() ;
+    private ArrayList<OnlinePaymentTransaction> onlinePayments = new ArrayList<>();
 
-    private int maxDecimals = 13;
+    private static final int MAX_DECIMALS = 13;
 
-    public Account(String alias, String IBAN, double balance,
-                   String currency, String accountType, ArrayList<Card> cards) {
+    public Account(final String alias, final String iban, final double balance,
+                   final String currency, final String accountType, final ArrayList<Card> cards) {
         this.alias = alias;
-        this.IBAN = IBAN;
+        this.iban = iban;
         this.balance = balance;
         this.currency = currency;
         this.accountType = accountType;
@@ -36,32 +36,48 @@ public class Account {
         minBalance = -1;
     }
 
-    public Account (CommandInput input) {
+    public Account(final CommandInput input) {
         this(null, Utils.generateIBAN(), 0, input.getCurrency(),
                 input.getAccountType(), new ArrayList<>());
     }
 
-    public void payOrReceive(MoneyHandler visitor, double amount) {
+    /**
+     * Let the MoneyHandler visitor operate on (visit)
+     * the account, be it for paying or receiving money
+     * @param visitor a PaymentOperator or ReceiverOperator
+     * @param amount the operator will use
+     */
+    public void payOrReceive(final MoneyHandler visitor, final double amount) {
         visitor.operate(this, amount);
     }
 
-    public void addPayment(OnlinePaymentTransaction transaction) {
+    /**
+     * Adds an OnlinePayment transaction to the list (used for reports)
+     * @param transaction to be added
+     */
+    public void addPayment(final OnlinePaymentTransaction transaction) {
         onlinePayments.add(transaction);
     }
 
+    /**
+     * Converts the account into a JSON object suitable for output
+     * @return an ObjectNode containing all account data
+     */
     public ObjectNode convertJSON() {
         ObjectMapper mapper = new ObjectMapper();
         ObjectNode out = mapper.createObjectNode();
         ArrayNode cardsArray = mapper.createArrayNode();
         for (Card card : cards) {
             ObjectNode cardNode = card.toJson();
-            if (cardNode != null)
+            if (cardNode != null) {
                 cardsArray.addPOJO(card.toJson());
+            }
         }
 
-        BigDecimal roundedBalance = new BigDecimal(balance).setScale(maxDecimals, RoundingMode.CEILING);
+        BigDecimal roundedBalance = new BigDecimal(balance)
+                .setScale(MAX_DECIMALS, RoundingMode.CEILING);
         roundedBalance.doubleValue();
-        out.put("IBAN", IBAN)
+        out.put("IBAN", iban)
                 .put("balance", roundedBalance)
                 .put("currency", currency)
                 .put("type", accountType)
@@ -69,7 +85,12 @@ public class Account {
         return out;
     }
 
-    public Card getCard(String cardNumber) {
+    /**
+     * Finds a specific card
+     * @param cardNumber of the card
+     * @return the found Card or null if it couldn't be found
+     */
+    public Card getCard(final String cardNumber) {
         for (Card card : cards) {
             if (card.getCardNumber().equals(cardNumber)) {
                 return card;
@@ -78,76 +99,57 @@ public class Account {
         return null;
     }
 
-    @Override
-    public String toString() {
-        String s = IBAN + ": ";
-        for (Card card : cards) {
-            s += card.getCardNumber() + ", ";
-        }
-        return s;
-    }
-
-    public ArrayList<OnlinePaymentTransaction> getOnlinePayments() {
+    public final ArrayList<OnlinePaymentTransaction> getOnlinePayments() {
         return onlinePayments;
     }
 
-    public void setInterestRate(double interestRate) {}
+    /**
+     * Function used by the SavingsAccount to set the interest rate
+     */
+    public void setInterestRate(final double interestRate) { }
 
-    public void addInterest() {}
+    /**
+     * Function used by the SavingsAccount to add the interest
+     */
+    public void addInterest() { }
 
-    public String getAlias() {
+    public final String getAlias() {
         return alias;
     }
 
-    public void setAlias(String alias) {
+    public final void setAlias(final String alias) {
         this.alias = alias;
     }
 
-    public String getIBAN() {
-        return IBAN;
+    public final String getIban() {
+        return iban;
     }
 
-    public void setIBAN(String IBAN) {
-        this.IBAN = IBAN;
-    }
-
-    public double getBalance() {
+    public final double getBalance() {
         return balance;
     }
 
-    public void setBalance(double balance) {
+    public final void setBalance(final double balance) {
         this.balance = balance;
     }
 
-    public String getCurrency() {
+    public final String getCurrency() {
         return currency;
     }
 
-    public void setCurrency(String currency) {
-        this.currency = currency;
-    }
-
-    public String getAccountType() {
+    public final String getAccountType() {
         return accountType;
     }
 
-    public void setAccountType(String accountType) {
-        this.accountType = accountType;
-    }
-
-    public double getMinBalance() {
+    public final double getMinBalance() {
         return minBalance;
     }
 
-    public void setMinBalance(double minBalance) {
+    public final void setMinBalance(final double minBalance) {
         this.minBalance = minBalance;
     }
 
-    public ArrayList<Card> getCards() {
+    public final ArrayList<Card> getCards() {
         return cards;
-    }
-
-    public void setCards(ArrayList<Card> cards) {
-        this.cards = cards;
     }
 }

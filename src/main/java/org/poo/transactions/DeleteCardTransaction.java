@@ -8,7 +8,9 @@ public class DeleteCardTransaction extends Transaction {
     private String card;
     private String cardHolder;
 
-    public DeleteCardTransaction(int timestamp, String description, String account, String card, String cardHolder) {
+    public DeleteCardTransaction(final int timestamp,
+                                 final String description, final String account,
+                                 final String card, final String cardHolder) {
         super(timestamp, description);
         this.account = account;
         this.card = card;
@@ -16,7 +18,7 @@ public class DeleteCardTransaction extends Transaction {
     }
 
     @Override
-    public ObjectNode convertJSON() {
+    public final ObjectNode convertJSON() {
         ObjectMapper mapper = new ObjectMapper();
         ObjectNode out = mapper.createObjectNode();
         out.put("timestamp", timestamp)
@@ -25,5 +27,13 @@ public class DeleteCardTransaction extends Transaction {
                 .put("card", card)
                 .put("cardHolder", cardHolder);
         return out;
+    }
+
+    @Override
+    public final int concernsAccount(final String iban) {
+        if (account.equals(iban)) {
+            return 1;
+        }
+        return 0;
     }
 }

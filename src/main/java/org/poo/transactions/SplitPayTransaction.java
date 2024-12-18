@@ -11,18 +11,23 @@ public class SplitPayTransaction extends Transaction {
     private String currency;
     private ArrayList<String> accounts = new ArrayList<>();
 
-    public SplitPayTransaction(int timestamp, String description, double amount,
-                               String currency, ArrayList<Account> accounts) {
+    public SplitPayTransaction(final int timestamp, final String description, final double amount,
+                               final String currency, final ArrayList<Account> accounts) {
         super(timestamp, description);
        this.amount = amount;
        this.currency = currency;
        for (Account account : accounts) {
-           this.accounts.add(account.getIBAN());
+           this.accounts.add(account.getIban());
        }
     }
 
-    public SplitPayTransaction() {}
+    public SplitPayTransaction() { }
 
+    /**
+     * Converts a split payment transaction into a JSON object.
+     * Works with split payment error transactions too
+     * @return the JSON ObjectNode
+     */
     @Override
     public ObjectNode convertJSON() {
         ObjectMapper mapper = new ObjectMapper();
@@ -35,26 +40,35 @@ public class SplitPayTransaction extends Transaction {
         return out;
     }
 
-    public String getCurrency() {
+    public final String getCurrency() {
         return currency;
     }
 
-    public double getAmount() {
+    public final double getAmount() {
         return amount;
     }
 
-    public ArrayList<String> getAccounts() {
+    public final ArrayList<String> getAccounts() {
         return accounts;
     }
-    public void setAmount(double amount) {
+
+    public final void setAmount(final double amount) {
         this.amount = amount;
     }
 
-    public void setCurrency(String currency) {
+    public final void setCurrency(final String currency) {
         this.currency = currency;
     }
 
-    public void setAccounts(ArrayList<String> accounts) {
+    public final void setAccounts(final ArrayList<String> accounts) {
         this.accounts = accounts;
+    }
+
+    @Override
+    public final int concernsAccount(final String iban) {
+        if (accounts.contains(iban)) {
+            return 1;
+        }
+        return 0;
     }
 }

@@ -7,25 +7,27 @@ import org.poo.commands.Command;
 import org.poo.people.accounts.Account;
 import org.poo.transactions.Transaction;
 
-public class createCard implements Command {
+public class CreateCard implements Command {
     private User user;
     private Account account;
     private Card card;
     private Transaction transaction;
 
-    public createCard(User user, Account account, String command, Transaction transaction) {
+    public CreateCard(final User user, final Account account,
+                      final String command, final Transaction transaction) {
         this.user = user;
         this.account = account;
-        if (command.equals("createCard"))
+        if (command.equals("createCard")) {
             card = new Card(user, account);
-        else
+        } else {
             card = new OneTimeCard(user, account);
+        }
         this.transaction = transaction;
         transaction.setCardNumber(card.getCardNumber());
     }
 
     @Override
-    public void execute() {
+    public final void execute() {
         account.getCards().add(card);
         user.addTransaction(transaction);
     }

@@ -1,3 +1,9 @@
+commit 538cc77997a44b1bafc5fcba8a1657110f7f325a
+Author: mara.gheorghe <mara.gheorghe@stud.acs.upb.ro>
+Date:   Wed Dec 18 19:34:04 2024 +0200
+
+    implemented reports and interest rate mechanics.
+
 commit df85940db78d470a21befe6d7c69c7a38c6c3ecc
 Author: mara.gheorghe <mara.gheorghe@stud.acs.upb.ro>
 Date:   Wed Dec 18 02:49:55 2024 +0200

@@ -5,18 +5,18 @@ import org.poo.moneyHandling.MoneyHandler;
 import org.poo.moneyHandling.ReceiveOperator;
 import org.poo.people.accounts.Account;
 
-public class addFunds implements Command {
+public class AddFunds implements Command {
     private Account account;
     private double amount;
     private MoneyHandler operator = new ReceiveOperator();
 
-    public addFunds(Account account, double amount) {
+    public AddFunds(final Account account, final double amount) {
         this.account = account;
         this.amount = amount;
     }
 
     @Override
-    public void execute() {
+    public final void execute() {
         account.payOrReceive(operator, amount);
     }
 }

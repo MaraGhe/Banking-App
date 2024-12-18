@@ -3,7 +3,11 @@ package org.poo.bankdata;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.commands.Command;
 import org.poo.commands.CommandHandler;
-import org.poo.fileio.*;
+import org.poo.fileio.ExchangeInput;
+import org.poo.fileio.CommandInput;
+import org.poo.fileio.UserInput;
+import org.poo.fileio.ObjectInput;
+import org.poo.fileio.MerchantInput;
 import org.poo.people.User;
 import org.poo.people.accounts.Account;
 import org.poo.people.cards.Card;
@@ -13,25 +17,34 @@ import java.util.LinkedHashMap;
 import java.util.List;
 
 public class Bank {
-    private ArrayList <User> users;
+    private ArrayList<User> users;
     private Double[][] exchangeRates;
     private LinkedHashMap<String, Integer> currencyNr;
-    private ArrayList <MerchantGroup> merchantGroups;
+    private ArrayList<MerchantGroup> merchantGroups;
     private CommandHandler commandHandler = new CommandHandler(this);
 
-    public Bank(ObjectInput input) {
+    public Bank(final ObjectInput input) {
         this.users = new ArrayList<>();
         this.merchantGroups = new ArrayList<>();
-        for (UserInput userInput : input.getUsers())
+        for (UserInput userInput : input.getUsers()) {
             this.users.add(new User(userInput));
-        if (input.getMerchants() != null)
-            for (MerchantInput merchantInput : input.getMerchants())
+        }
+        if (input.getMerchants() != null) {
+            for (MerchantInput merchantInput : input.getMerchants()) {
                 this.merchantGroups.add(new MerchantGroup(merchantInput));
-        if (!input.getExchangeRates().isEmpty())
+            }
+        }
+        if (!input.getExchangeRates().isEmpty()) {
             addExchangeRates(input.getExchangeRates());
+        }
     }
 
-    private void addExchangeRates(ArrayList<ExchangeInput> input) {
+    /**
+     * Attributes a number to each currency and
+     * fills in the exchange rate matrix
+     * @param input the list of EchangeInput
+     */
+    private void addExchangeRates(final ArrayList<ExchangeInput> input) {
         exchangeRates = new Double[input.size() * 2][input.size() * 2];
         currencyNr = new LinkedHashMap<>();
         int i, j;
@@ -72,7 +85,17 @@ public class Bank {
         }
     }
 
-    private double computeExchangeRate(int start, int dest, List<Integer> visited, int length) {
+    /**
+     * Recursive function used to compute the exchange rates that were
+     * not directly given in the input data
+     * @param start starting currency number
+     * @param dest desination currency number
+     * @param visited currencies list to prevent infinite loops
+     * @param length the total number of currencies
+     * @return the currency from "start" to "dest"
+     */
+    private double computeExchangeRate(final int start, final int dest,
+                                       final List<Integer> visited, final int length) {
         if (exchangeRates[start][dest] != null) {
             return exchangeRates[start][dest];
         }
@@ -81,119 +104,176 @@ public class Bank {
         for (int i = 0; i < length; i++) {
             if (i != start && !visited.contains(i) && exchangeRates[start][i] != null) {
                 rate = exchangeRates[start][i] * computeExchangeRate(i, dest, visited, length);
-                if (rate > 0)
+                if (rate > 0) {
                     return rate;
+                }
             }
         }
         visited.removeLast();
         return 0;
     }
 
-    public double sumConvert(double sum, String from, String to) {
+    /**
+     * Converts a sum from a currency to another
+     * @param sum the amount of money
+     * @param from the initial currency
+     * @param to the new currency
+     * @return the converted amount
+     */
+    public double sumConvert(final double sum, final String from, final String to) {
         return sum * exchangeRates[currencyNr.get(from)][currencyNr.get(to)];
     }
 
-    public User getUserByEmail(String email) {
-        for (User user : users)
-            if (user.getEmail().equals(email))
+    /**
+     * Finds the user who owns an email
+     * @param email of the user
+     * @return the found user or null if no user was found
+     */
+    public User getUserByEmail(final String email) {
+        for (User user : users) {
+            if (user.getEmail().equals(email)) {
                 return user;
+            }
+        }
         return null;
     }
 
-    public User getUserByIBAN(String iban) {
-        for (User user : users)
-            for (Account account : user.getAccounts())
-                if (account.getIBAN().equals(iban))
+    /**
+     * Finds the user who owns an IBAN number
+     * @param iban of an account
+     * @return the found user or null if no user was found
+     */
+    public User getUserByIBAN(final String iban) {
+        for (User user : users) {
+            for (Account account : user.getAccounts()) {
+                if (account.getIban().equals(iban)) {
                     return user;
+                }
+            }
+        }
         return null;
     }
 
-    public User getUserByCardNumber(String number) {
-        for (User user : users)
+    /**
+     * Finds the user who owns a card number
+     * @param number of a card
+     * @return the found user or null if no user was found
+     */
+    public User getUserByCardNumber(final String number) {
+        for (User user : users) {
             for (Account account : user.getAccounts()) {
                 Card card = account.getCard(number);
-                if (card != null)
+                if (card != null) {
                     return user;
+                }
             }
+        }
         return null;
     }
 
-    public Account getAccount(String IbanOrAlias) {
-        for (User user : users)
+    /**
+     * Finds the account which owns an Iban or Alias
+     * @param ibanOrAlias of an account
+     * @return the found account or null if no account was found
+     */
+    public Account getAccount(final String ibanOrAlias) {
+        for (User user : users) {
             for (Account account : user.getAccounts()) {
-                if (account.getIBAN().equals(IbanOrAlias))
+                if (account.getIban().equals(ibanOrAlias)) {
                     return account;
+                }
                 try {
-                    if (account.getAlias().equals(IbanOrAlias))
+                    if (account.getAlias().equals(ibanOrAlias)) {
                         return account;
-                } catch (Exception e) {}
+                    }
+                } catch (Exception e) { }
             }
+        }
         return null;
     }
 
-    public Account getAccountByIban(String iban) {
-        for (User user : users)
+    /**
+     * Finds the account which owns an Iban
+     * @param iban of an account
+     * @return the found account or null if no account was found
+     */
+    public Account getAccountByIban(final String iban) {
+        for (User user : users) {
             for (Account account : user.getAccounts()) {
-                if (account.getIBAN().equals(iban))
+                if (account.getIban().equals(iban)) {
                     return account;
+                }
             }
+        }
         return null;
     }
 
-    public Account getAccountByCardNumber(String number) {
+    /**
+     * Finds the account which owns certain card
+     * @param number of the card
+     * @return the found account or null if no account was found
+     */
+    public Account getAccountByCardNumber(final String number) {
         Card card;
         for (User user : users) {
             for (Account account : user.getAccounts()) {
                 card = account.getCard(number);
-                if (card != null)
+                if (card != null) {
                     return account;
+                }
             }
         }
         return null;
     }
 
-    public Card getCardByNumber(String number) {
+    /**
+     * Finds a specific card
+     * @param number of the card
+     * @return the found card or null if no account was found
+     */
+    public Card getCardByNumber(final String number) {
         for (User user : users) {
             for (Account account : user.getAccounts()) {
                 Card card = account.getCard(number);
-                if (card != null)
-                   return card;
+                if (card != null) {
+                    return card;
+                }
             }
         }
         return null;
     }
 
-    public boolean UserOwnsAccount(String email, String iban) {
+    /**
+     * Checks Account ownership
+     * @param email of the user
+     * @param iban number of the account
+     * @return true if the user owns the account, false otherwise
+     */
+    public boolean userOwnsAccount(final String email, final String iban) {
         User user1 = getUserByEmail(email);
         User user2 = getUserByIBAN(iban);
-        if (user1 != null && user2 != null && user1.equals(user2))
+        if (user1 != null && user2 != null && user1.equals(user2)) {
             return true;
+        }
         return false;
     }
 
-    public void executeCommands(ArrayNode output, ArrayList<CommandInput> input) {
+    /**
+     * Processes and executes the commands given in the input file
+     * @param output Arraynode where all output will be stored
+     * @param input the list of commands
+     */
+    public void executeCommands(final ArrayNode output, final ArrayList<CommandInput> input) {
         Command command;
         for (CommandInput commandInput : input) {
             command = commandHandler.createCommand(commandInput, output);
             try {
                 command.execute();
-            } catch (NullPointerException e) {}
+            } catch (NullPointerException e) { }
         }
     }
 
-    public ArrayList<User> getUsers() {
+    public final ArrayList<User> getUsers() {
         return users;
-    }
-
-    public void setUsers(ArrayList<User> users) {
-        this.users = users;
-    }
-
-    public ArrayList<MerchantGroup> getMerchantGroups() {
-        return merchantGroups;
-    }
-
-    public void setMerchantGroups(ArrayList<MerchantGroup> merchantGroups) {
-        this.merchantGroups = merchantGroups;
     }
 }

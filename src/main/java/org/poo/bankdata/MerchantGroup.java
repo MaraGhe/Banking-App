@@ -9,13 +9,13 @@ public class MerchantGroup {
     private String description;
     private List<String> merchants;
 
-    public MerchantGroup(int id, String description, List<String> merchants) {
+    public MerchantGroup(final int id, final String description, final List<String> merchants) {
         this.id = id;
         this.description = description;
         this.merchants = merchants;
     }
 
-    public MerchantGroup(MerchantInput input) {
+    public MerchantGroup(final MerchantInput input) {
         this(input.getId(), input.getDescription(), input.getCommerciants());
     }
 }

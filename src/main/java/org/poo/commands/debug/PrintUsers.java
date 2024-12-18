@@ -6,19 +6,19 @@ import org.poo.bankdata.Bank;
 import org.poo.commands.Command;
 import org.poo.people.User;
 
-public class printUsers implements Command {
+public class PrintUsers implements Command {
     private Bank bank;
     private ArrayNode output;
     private int timestamp;
 
-    public printUsers(Bank bank, ArrayNode output, int timestamp) {
+    public PrintUsers(final Bank bank, final ArrayNode output, final int timestamp) {
         this.bank = bank;
         this.output = output;
         this.timestamp = timestamp;
     }
 
     @Override
-    public void execute() {
+    public final void execute() {
         ObjectMapper mapper = new ObjectMapper();
         ArrayNode usersArray = mapper.createArrayNode();
         for (User user : bank.getUsers()) {
