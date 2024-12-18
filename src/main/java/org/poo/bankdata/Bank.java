@@ -17,7 +17,6 @@ public class Bank {
     private Double[][] exchangeRates;
     private LinkedHashMap<String, Integer> currencyNr;
     private ArrayList <MerchantGroup> merchantGroups;
-    private ArrayList <Card> deletedCards = new ArrayList<>();
     private CommandHandler commandHandler = new CommandHandler(this);
 
     public Bank(ObjectInput input) {
@@ -58,17 +57,8 @@ public class Bank {
             exchangeRates[currencyNr.get(to)][currencyNr.get(from)] = 1.0 / exchangeInput.getRate();
             exchangeRates[currencyNr.get(to)][currencyNr.get(to)] = 1.0;
             exchangeRates[currencyNr.get(from)][currencyNr.get(from)] = 1.0;
-            /*
-            System.out.println("1 " + from + " = " + exchangeRates[currencyNr.get(from)][currencyNr.get(to)] + " " + to);
-            System.out.println("1 " + to + " = " + exchangeRates[currencyNr.get(to)][currencyNr.get(from)] + " " + from);
-             */
         }
 
-        /*
-        for (String s : currencyNr.keySet()) {
-            System.out.println(s + "  = " + currencyNr.get(s));
-        }
-        */
         ArrayList<Integer> list = new ArrayList<>();
         for (i = 0; i < currencyNr.size(); i++) {
             for (j = 0; j < i; j++) {
@@ -80,17 +70,6 @@ public class Bank {
                 }
             }
         }
-
-        /*
-        System.out.println(currencyNr.size());
-        if (currencyNr.size() == 3) {
-            for (i = 0; i < currencyNr.size(); i++) {
-                System.out.println("Din " + currencyNr.keySet().toArray()[i] + " = " + i + " in:");
-                for (j = 0; j < currencyNr.size(); j++)
-                    System.out.println("\t " + j + " = " + exchangeRates[i][j]);
-            }
-        }
-        */
     }
 
     private double computeExchangeRate(int start, int dest, List<Integer> visited, int length) {
@@ -184,13 +163,6 @@ public class Bank {
         return null;
     }
 
-    public Card getDeletedCard(String number) {
-        for (Card card : deletedCards)
-            if (card.getCardNumber().equals(number))
-                return card;
-        return null;
-    }
-
     public boolean UserOwnsAccount(String email, String iban) {
         User user1 = getUserByEmail(email);
         User user2 = getUserByIBAN(iban);
@@ -207,10 +179,6 @@ public class Bank {
                 command.execute();
             } catch (NullPointerException e) {}
         }
-    }
-
-    public ArrayList<Card> getDeletedCards() {
-        return deletedCards;
     }
 
     public ArrayList<User> getUsers() {

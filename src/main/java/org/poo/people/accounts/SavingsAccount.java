@@ -1,5 +1,6 @@
 package org.poo.people.accounts;
 
+import org.poo.people.User;
 import org.poo.people.cards.Card;
 import org.poo.fileio.CommandInput;
 import org.poo.transactions.Transaction;
@@ -18,5 +19,15 @@ public class SavingsAccount extends Account {
     public SavingsAccount(CommandInput input) {
         super(input);
         interestRate = input.getInterestRate();
+    }
+
+    @Override
+    public void addInterest() {
+        setBalance(getBalance() + (interestRate / 100) * getBalance());
+    }
+
+    @Override
+    public void setInterestRate(double interestRate) {
+        this.interestRate = interestRate;
     }
 }

@@ -10,6 +10,8 @@ public class Transaction {
     protected int timestamp;
     protected String description;
 
+    private int maxDecimals = 13;
+
     public Transaction() {}
 
     public Transaction(int timestamp, String description) {
@@ -17,7 +19,7 @@ public class Transaction {
         this.description = description;
     }
 
-    public ObjectNode simpleConvertJSON() {
+    public ObjectNode convertJSON() {
         ObjectMapper mapper = new ObjectMapper();
         ObjectNode out = mapper.createObjectNode();
         out.put("timestamp", timestamp)
@@ -25,8 +27,10 @@ public class Transaction {
         return out;
     }
 
-    public ObjectNode convertJSON() {
-        return simpleConvertJSON();
+    public boolean canAppearInReport() {
+        if (description.contains("create"))
+            return false;
+        return true;
     }
 
     public int getTimestamp() {
@@ -37,8 +41,8 @@ public class Transaction {
         this.timestamp = timestamp;
     }
 
-    public double roundedAmount(double amount) {
-        BigDecimal roundedAmount = new BigDecimal(amount).setScale(13, RoundingMode.FLOOR);
+    public double roundedAmountCeiling(double amount) {
+        BigDecimal roundedAmount = new BigDecimal(amount).setScale(maxDecimals + 1, RoundingMode.CEILING);
         return roundedAmount.doubleValue();
     }
 
@@ -51,5 +55,4 @@ public class Transaction {
     }
 
     public void setCardNumber(String cardNumber) {}
-
 }

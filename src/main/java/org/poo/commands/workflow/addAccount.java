@@ -1,4 +1,4 @@
-package org.poo.commands.workflow.producesTransactions;
+package org.poo.commands.workflow;
 
 import org.poo.commands.Command;
 import org.poo.fileio.CommandInput;

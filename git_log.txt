@@ -1,3 +1,27 @@
+commit df85940db78d470a21befe6d7c69c7a38c6c3ecc
+Author: mara.gheorghe <mara.gheorghe@stud.acs.upb.ro>
+Date:   Wed Dec 18 02:49:55 2024 +0200
+
+    implemented a transactions system with different types of transactions. updated previous commands to include transactions. Implemented set alias command
+
+commit c782751ca4b4af5a59178e48f2c36d73480cb900
+Author: mara.gheorghe <mara.gheorghe@stud.acs.upb.ro>
+Date:   Tue Dec 17 03:38:05 2024 +0200
+
+    sendMoney command is now up and running. the bank can now find an account based on a string that can be an Iban or an alias
+
+commit 688b62961c288c4e003d35703a3849a0ff3dbb06
+Author: mara.gheorghe <mara.gheorghe@stud.acs.upb.ro>
+Date:   Mon Dec 16 23:39:31 2024 +0200
+
+    Implemented a mechanism to compute exchange rates between all currencies. ExchangeRate class is now obsolete. Implemented the payOnline command as well as commands that delete an account or a a card. Implemented chackCardStatus command
+
+commit 157276d682701d82c088b5d1bd4eae4453cd6387
+Author: mara.gheorghe <mara.gheorghe@stud.acs.upb.ro>
+Date:   Sun Dec 15 19:50:07 2024 +0200
+
+    Implemented addAccount, createCard and deleteCard commands
+
 commit 27b6422a69c8411a7e3a68f30a6a01239f083ef6
 Author: mara.gheorghe <mara.gheorghe@stud.acs.upb.ro>
 Date:   Sat Dec 14 02:22:51 2024 +0200

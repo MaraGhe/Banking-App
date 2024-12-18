@@ -23,7 +23,7 @@ public class checkCardStatus implements Command {
 
     @Override
     public void execute() {
-        if (card == null) {
+        if (card == null || !card.isExists()) {
             transaction.setDescription("Card not found");
             output.addObject().put("command", "checkCardStatus")
                     .putPOJO("output", transaction.convertJSON())

@@ -2,6 +2,7 @@ package org.poo.people.cards;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.poo.people.User;
 import org.poo.people.accounts.Account;
 import org.poo.utils.Utils;
 
@@ -9,22 +10,30 @@ public class Card {
     protected String cardNumber;
     protected String status;
     protected Account owner;
+    protected User user;
+    protected int timestamp;
+    protected boolean exists = true;
 
-    public Card(Account owner) {
+    public Card(User user, Account owner) {
         cardNumber = Utils.generateCardNumber();
         status = "active";
+        this.user = user;
         this.owner = owner;
     }
 
     public ObjectNode toJson() {
-        ObjectMapper mapper = new ObjectMapper();
-        ObjectNode node = mapper.createObjectNode();
-        node.put("cardNumber", cardNumber);
-        node.put("status", status);
-        return node;
+        if (exists) {
+            ObjectMapper mapper = new ObjectMapper();
+            ObjectNode node = mapper.createObjectNode();
+            node.put("cardNumber", cardNumber);
+            node.put("status", status);
+            return node;
+        }
+        return null;
     }
 
-    public void hasBeenUsed() {
+    public void hasBeenUsed(int timestamp) {
+        this.timestamp = timestamp;
         updateStatus();
     }
 
@@ -59,5 +68,9 @@ public class Card {
 
     public Account getOwner() {
         return owner;
+    }
+
+    public boolean isExists() {
+        return exists;
     }
 }

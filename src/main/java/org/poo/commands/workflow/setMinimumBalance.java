@@ -1,4 +1,4 @@
-package org.poo.commands.workflow.producesTransactions;
+package org.poo.commands.workflow;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.commands.Command;

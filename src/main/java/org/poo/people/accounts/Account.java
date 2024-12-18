@@ -6,11 +6,11 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.poo.moneyHandling.MoneyHandler;
 import org.poo.people.cards.Card;
 import org.poo.fileio.CommandInput;
+import org.poo.transactions.OnlinePaymentTransaction;
 import org.poo.utils.Utils;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.text.DecimalFormat;
 import java.util.ArrayList;
 
 public class Account {
@@ -21,11 +21,12 @@ public class Account {
     private String accountType;
     private double minBalance;
     private ArrayList<Card> cards;
+    private ArrayList<OnlinePaymentTransaction> onlinePayments = new ArrayList<>() ;
 
     private int maxDecimals = 13;
 
-    public Account(String alias, String IBAN, double balance, String currency,
-                   String accountType, ArrayList<Card> cards) {
+    public Account(String alias, String IBAN, double balance,
+                   String currency, String accountType, ArrayList<Card> cards) {
         this.alias = alias;
         this.IBAN = IBAN;
         this.balance = balance;
@@ -44,10 +45,8 @@ public class Account {
         visitor.operate(this, amount);
     }
 
-    public void updateCardsStatuses() {
-        for (Card card : cards) {
-            card.updateStatus();
-        }
+    public void addPayment(OnlinePaymentTransaction transaction) {
+        onlinePayments.add(transaction);
     }
 
     public ObjectNode convertJSON() {
@@ -55,10 +54,12 @@ public class Account {
         ObjectNode out = mapper.createObjectNode();
         ArrayNode cardsArray = mapper.createArrayNode();
         for (Card card : cards) {
-            cardsArray.addPOJO(card.toJson());
+            ObjectNode cardNode = card.toJson();
+            if (cardNode != null)
+                cardsArray.addPOJO(card.toJson());
         }
 
-        BigDecimal roundedBalance = new BigDecimal(balance).setScale(13, RoundingMode.FLOOR);
+        BigDecimal roundedBalance = new BigDecimal(balance).setScale(maxDecimals, RoundingMode.CEILING);
         roundedBalance.doubleValue();
         out.put("IBAN", IBAN)
                 .put("balance", roundedBalance)
@@ -85,6 +86,14 @@ public class Account {
         }
         return s;
     }
+
+    public ArrayList<OnlinePaymentTransaction> getOnlinePayments() {
+        return onlinePayments;
+    }
+
+    public void setInterestRate(double interestRate) {}
+
+    public void addInterest() {}
 
     public String getAlias() {
         return alias;

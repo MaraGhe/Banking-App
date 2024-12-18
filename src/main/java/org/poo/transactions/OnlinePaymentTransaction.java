@@ -20,8 +20,16 @@ public class OnlinePaymentTransaction extends Transaction {
         ObjectNode out = mapper.createObjectNode();
         out.put("timestamp", timestamp)
                 .put("description", description)
-                .put("amount", roundedAmount(amount))
+                .put("amount", roundedAmountCeiling(amount))
                 .put("commerciant", merchant);
         return out;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
+
+    public String getMerchant() {
+        return merchant;
     }
 }

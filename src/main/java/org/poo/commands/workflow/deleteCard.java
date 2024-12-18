@@ -1,4 +1,4 @@
-package org.poo.commands.workflow.producesTransactions;
+package org.poo.commands.workflow;
 
 import org.poo.commands.Command;
 import org.poo.people.User;
@@ -13,19 +13,16 @@ public class deleteCard implements Command {
     private Account account;
     private Card card;
     private Transaction transaction;
-    private ArrayList <Card> deletedCards;
 
-    public deleteCard(User user, Account account, Card card, Transaction transaction, ArrayList<Card> deletedCards) {
+    public deleteCard(User user, Account account, Card card, Transaction transaction) {
         this.user = user;
         this.account = account;
         this.card = card;
         this.transaction = transaction;
-        this.deletedCards = deletedCards;
     }
 
     @Override
     public void execute() {
-        deletedCards.add(card);
         account.getCards().remove(card);
         user.addTransaction(transaction);
     }
