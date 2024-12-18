@@ -1,21 +1,25 @@
-package org.poo.commands.workflow.moneyFlow;
+package org.poo.commands.workflow.producesTransactions;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.commands.Command;
 import org.poo.people.User;
 import org.poo.people.accounts.Account;
+import org.poo.people.cards.Card;
+import org.poo.transactions.Transaction;
 
-public class setMinBalance implements Command {
+public class setMinimumBalance implements Command {
     private User user;
     private Account account;
     private double minBalance;
     private ArrayNode output;
+    private Transaction transaction;
 
-    public setMinBalance(User user, Account account, double minBalance, ArrayNode output) {
+    public setMinimumBalance(User user, Account account, double minBalance, ArrayNode output, Transaction transaction) {
         this.user = user;
         this.account = account;
         this.minBalance = minBalance;
         this.output = output;
+        this.transaction = transaction;
     }
 
     @Override
@@ -29,9 +33,12 @@ public class setMinBalance implements Command {
             }
         if (errText.isEmpty()) {
             account.setMinBalance(minBalance);
+            for (Card card : account.getCards()) {
+                card.updateStatus();
+            }
         }
         else {
-            output.addObject().put("command", "setMinBalance")
+            output.addObject().put("command", "setMinimumBalance")
                     .put("error", errText);
         }
     }

@@ -13,11 +13,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 
 public class Bank {
-    ArrayList <User> users;
-    Double[][] exchangeRates;
-    LinkedHashMap<String, Integer> currencyNr;
-    ArrayList <MerchantGroup> merchantGroups;
-    CommandHandler commandHandler = new CommandHandler(this);
+    private ArrayList <User> users;
+    private Double[][] exchangeRates;
+    private LinkedHashMap<String, Integer> currencyNr;
+    private ArrayList <MerchantGroup> merchantGroups;
+    private ArrayList <Card> deletedCards = new ArrayList<>();
+    private CommandHandler commandHandler = new CommandHandler(this);
 
     public Bank(ObjectInput input) {
         this.users = new ArrayList<>();
@@ -128,6 +129,16 @@ public class Bank {
         return null;
     }
 
+    public User getUserByCardNumber(String number) {
+        for (User user : users)
+            for (Account account : user.getAccounts()) {
+                Card card = account.getCard(number);
+                if (card != null)
+                    return user;
+            }
+        return null;
+    }
+
     public Account getAccount(String IbanOrAlias) {
         for (User user : users)
             for (Account account : user.getAccounts()) {
@@ -137,6 +148,15 @@ public class Bank {
                     if (account.getAlias().equals(IbanOrAlias))
                         return account;
                 } catch (Exception e) {}
+            }
+        return null;
+    }
+
+    public Account getAccountByIban(String iban) {
+        for (User user : users)
+            for (Account account : user.getAccounts()) {
+                if (account.getIBAN().equals(iban))
+                    return account;
             }
         return null;
     }
@@ -164,6 +184,13 @@ public class Bank {
         return null;
     }
 
+    public Card getDeletedCard(String number) {
+        for (Card card : deletedCards)
+            if (card.getCardNumber().equals(number))
+                return card;
+        return null;
+    }
+
     public boolean UserOwnsAccount(String email, String iban) {
         User user1 = getUserByEmail(email);
         User user2 = getUserByIBAN(iban);
@@ -176,13 +203,14 @@ public class Bank {
         Command command;
         for (CommandInput commandInput : input) {
             command = commandHandler.createCommand(commandInput, output);
-            if (command == null) {
-                /// TODO tranzactie eronata
-            } else {
+            try {
                 command.execute();
-
-            }
+            } catch (NullPointerException e) {}
         }
+    }
+
+    public ArrayList<Card> getDeletedCards() {
+        return deletedCards;
     }
 
     public ArrayList<User> getUsers() {

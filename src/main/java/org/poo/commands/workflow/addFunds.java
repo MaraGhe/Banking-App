@@ -1,4 +1,4 @@
-package org.poo.commands.workflow.moneyFlow;
+package org.poo.commands.workflow;
 
 import org.poo.commands.Command;
 import org.poo.moneyHandling.MoneyHandler;

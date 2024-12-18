@@ -4,38 +4,44 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.poo.commands.Command;
+import org.poo.people.User;
 import org.poo.people.cards.Card;
+import org.poo.transactions.Transaction;
 
 public class checkCardStatus implements Command {
+    private User user;
     private Card card;
-    private int timestamp;
     private ArrayNode output;
+    private Transaction transaction;
 
-    public checkCardStatus(Card card, ArrayNode output, int timestamp) {
+    public checkCardStatus(User user, Card card, ArrayNode output, Transaction transaction) {
+        this.user = user;
         this.card = card;
         this.output = output;
-        this.timestamp = timestamp;
+        this.transaction = transaction;
     }
 
     @Override
     public void execute() {
-        String errText = "";
-        if (card == null)
-            errText = "Card not found";
-        else {
-            if (card.getStatus().equals("frozen"))
-                errText = "Card is frozen";
-            if (card.getStatus().equals("warning"));
-                errText = "Card is almost frozen";
-        }
-
-        if (!errText.isEmpty()) {
-            ObjectMapper mapper = new ObjectMapper();
-            ObjectNode node = mapper.createObjectNode();
-            node.put("timestamp", timestamp)
-                    .put("description", "Card not found");
+        if (card == null) {
+            transaction.setDescription("Card not found");
             output.addObject().put("command", "checkCardStatus")
-                    .putPOJO("output", node);
+                    .putPOJO("output", transaction.convertJSON())
+                    .put("timestamp", transaction.getTimestamp());
+        }
+        else {
+            String error = "";
+            card.updateStatus();
+            if (card.getStatus().equals("frozen"))
+                error = "The card is frozen";
+            if (card.getStatus().equals("warning")) {
+                error = "You have reached the minimum amount of funds, the card will be frozen";
+                transaction.setDescription(error);
+                user.addTransaction(transaction);
+            }
+
+            if (error.isEmpty()) {
+            }
         }
     }
 }

@@ -10,9 +10,8 @@ public class SavingsAccount extends Account {
     private double interestRate;
 
     public SavingsAccount(String alias, String IBAN, double balance, String currency,
-                          String accountType, ArrayList<Card> cards,
-                          ArrayList<Transaction> transactions, double interestRate) {
-        super(alias, IBAN, balance, currency, accountType, cards, transactions);
+                          String accountType, ArrayList<Card> cards, double interestRate) {
+        super(alias, IBAN, balance, currency, accountType, cards);
         this.interestRate = interestRate;
     }
 

@@ -6,9 +6,11 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.poo.moneyHandling.MoneyHandler;
 import org.poo.people.cards.Card;
 import org.poo.fileio.CommandInput;
-import org.poo.transactions.Transaction;
 import org.poo.utils.Utils;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 
 public class Account {
@@ -17,33 +19,35 @@ public class Account {
     private double balance;
     private String currency;
     private String accountType;
-    private double minBalance = -1;
+    private double minBalance;
     private ArrayList<Card> cards;
-    private ArrayList<Transaction> transactions;
+
+    private int maxDecimals = 13;
 
     public Account(String alias, String IBAN, double balance, String currency,
-                   String accountType, ArrayList<Card> cards,
-                   ArrayList<Transaction> transactions) {
+                   String accountType, ArrayList<Card> cards) {
         this.alias = alias;
         this.IBAN = IBAN;
         this.balance = balance;
         this.currency = currency;
         this.accountType = accountType;
         this.cards = cards;
-        this.transactions = transactions;
+        minBalance = -1;
     }
 
     public Account (CommandInput input) {
         this(null, Utils.generateIBAN(), 0, input.getCurrency(),
-                input.getAccountType(), new ArrayList<>(), new ArrayList<>());
-    }
-
-    public void addTransaction(Transaction transaction) {
-        transactions.add(transaction);
+                input.getAccountType(), new ArrayList<>());
     }
 
     public void payOrReceive(MoneyHandler visitor, double amount) {
         visitor.operate(this, amount);
+    }
+
+    public void updateCardsStatuses() {
+        for (Card card : cards) {
+            card.updateStatus();
+        }
     }
 
     public ObjectNode convertJSON() {
@@ -53,8 +57,11 @@ public class Account {
         for (Card card : cards) {
             cardsArray.addPOJO(card.toJson());
         }
+
+        BigDecimal roundedBalance = new BigDecimal(balance).setScale(13, RoundingMode.FLOOR);
+        roundedBalance.doubleValue();
         out.put("IBAN", IBAN)
-                .put("balance", balance)
+                .put("balance", roundedBalance)
                 .put("currency", currency)
                 .put("type", accountType)
                 .putPOJO("cards", cardsArray);
@@ -134,13 +141,4 @@ public class Account {
     public void setCards(ArrayList<Card> cards) {
         this.cards = cards;
     }
-
-    public ArrayList<Transaction> getTransactions() {
-        return transactions;
-    }
-
-    public void setTransactions(ArrayList<Transaction> transactions) {
-        this.transactions = transactions;
-    }
-
 }

@@ -16,7 +16,8 @@ public class User {
     private ArrayList<Account> accounts;
     private ArrayList<Transaction> transactions;
 
-    public User(String firstName, String lastName, String email, ArrayList<Account> accounts, ArrayList<Transaction> transactions) {
+    public User(String firstName, String lastName, String email,
+                ArrayList<Account> accounts, ArrayList<Transaction> transactions) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
@@ -26,6 +27,10 @@ public class User {
 
     public User (UserInput input) {
         this(input.getFirstName(), input.getLastName(), input.getEmail(), new ArrayList<>(), new ArrayList<>());
+    }
+
+    public void addTransaction(Transaction transaction) {
+        transactions.add(transaction);
     }
 
     public Card getCard(String number) {
