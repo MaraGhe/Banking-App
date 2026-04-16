@@ -40,7 +40,7 @@ public class Transaction {
      */
     public double roundedAmountCeiling(final double amount) {
         BigDecimal roundedAmount = new BigDecimal(amount).setScale(
-                MAX_DECIMALS + 1, RoundingMode.CEILING);
+                MAX_DECIMALS, RoundingMode.CEILING);
         return roundedAmount.doubleValue();
     }
 

@@ -2,15 +2,15 @@ package org.poo.bankdata;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.commands.Command;
-import org.poo.commands.CommandHandler;
+import org.poo.commands.CommandProcessor;
 import org.poo.fileio.ExchangeInput;
 import org.poo.fileio.CommandInput;
 import org.poo.fileio.UserInput;
 import org.poo.fileio.ObjectInput;
 import org.poo.fileio.MerchantInput;
-import org.poo.people.User;
-import org.poo.people.accounts.Account;
-import org.poo.people.cards.Card;
+import org.poo.bankdata.people.User;
+import org.poo.bankdata.people.accounts.Account;
+import org.poo.bankdata.people.cards.Card;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -21,7 +21,7 @@ public class Bank {
     private Double[][] exchangeRates;
     private LinkedHashMap<String, Integer> currencyNr;
     private ArrayList<MerchantGroup> merchantGroups;
-    private CommandHandler commandHandler = new CommandHandler(this);
+    private CommandProcessor commandHandler;
 
     public Bank(final ObjectInput input) {
         this.users = new ArrayList<>();
@@ -264,9 +264,10 @@ public class Bank {
      * @param input the list of commands
      */
     public void executeCommands(final ArrayNode output, final ArrayList<CommandInput> input) {
+         commandHandler = new CommandProcessor(this, output);
         Command command;
         for (CommandInput commandInput : input) {
-            command = commandHandler.createCommand(commandInput, output);
+            command = commandHandler.createCommand(commandInput);
             try {
                 command.execute();
             } catch (NullPointerException e) { }

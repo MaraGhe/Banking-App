@@ -1,7 +1,7 @@
 package org.poo.commands.workflow;
 
 import org.poo.commands.Command;
-import org.poo.people.accounts.Account;
+import org.poo.bankdata.people.accounts.Account;
 
 public class SetAlias implements Command {
     private String alias;

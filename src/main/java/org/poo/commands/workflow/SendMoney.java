@@ -1,11 +1,11 @@
 package org.poo.commands.workflow;
 
 import org.poo.commands.Command;
-import org.poo.moneyHandling.MoneyHandler;
-import org.poo.moneyHandling.PayOperator;
-import org.poo.moneyHandling.ReceiveOperator;
-import org.poo.people.User;
-import org.poo.people.accounts.Account;
+import org.poo.visitorPattern.Visitor;
+import org.poo.visitorPattern.PaymentVisitor;
+import org.poo.visitorPattern.ReceiveVisitor;
+import org.poo.bankdata.people.User;
+import org.poo.bankdata.people.accounts.Account;
 import org.poo.transactions.Transaction;
 
 public class SendMoney implements Command {
@@ -38,10 +38,10 @@ public class SendMoney implements Command {
                     "Insufficient funds"));
             return;
         }
-        MoneyHandler payOperator = new PayOperator();
-        MoneyHandler receiveOperator = new ReceiveOperator();
-        sender.payOrReceive(payOperator, amount);
-        receiver.payOrReceive(receiveOperator, convertedAmount);
+        Visitor payOperator = new PaymentVisitor();
+        Visitor receiveOperator = new ReceiveVisitor();
+        sender.accept(payOperator, amount);
+        receiver.accept(receiveOperator, convertedAmount);
         user1.addTransaction(transaction1);
         user2.addTransaction(transaction2);
     }

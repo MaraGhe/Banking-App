@@ -1,10 +1,11 @@
-package org.poo.people.accounts;
+package org.poo.bankdata.people.accounts;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.poo.moneyHandling.MoneyHandler;
-import org.poo.people.cards.Card;
+import org.poo.visitorPattern.Visitable;
+import org.poo.visitorPattern.Visitor;
+import org.poo.bankdata.people.cards.Card;
 import org.poo.fileio.CommandInput;
 import org.poo.transactions.OnlinePaymentTransaction;
 import org.poo.utils.Utils;
@@ -13,7 +14,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.ArrayList;
 
-public class Account {
+public class Account implements Visitable {
     private String alias;
     private String iban;
     private double balance;
@@ -42,13 +43,14 @@ public class Account {
     }
 
     /**
-     * Let the MoneyHandler visitor operate on (visit)
+     * Let the Visitor operate on (visit)
      * the account, be it for paying or receiving money
      * @param visitor a PaymentOperator or ReceiverOperator
      * @param amount the operator will use
      */
-    public void payOrReceive(final MoneyHandler visitor, final double amount) {
-        visitor.operate(this, amount);
+    @Override
+    public void accept(final Visitor visitor, final double amount) {
+        visitor.visit(this, amount);
     }
 
     /**
@@ -68,9 +70,9 @@ public class Account {
         ObjectNode out = mapper.createObjectNode();
         ArrayNode cardsArray = mapper.createArrayNode();
         for (Card card : cards) {
-            ObjectNode cardNode = card.toJson();
+            ObjectNode cardNode = card.convertJson();
             if (cardNode != null) {
-                cardsArray.addPOJO(card.toJson());
+                cardsArray.addPOJO(card.convertJson());
             }
         }
 
@@ -151,5 +153,10 @@ public class Account {
 
     public final ArrayList<Card> getCards() {
         return cards;
+    }
+
+    @Override
+    public final void accept(final Visitor visitor) {
+        visitor.visit(this, 0.0);
     }
 }

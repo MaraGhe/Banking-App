@@ -1,14 +1,12 @@
-package org.poo.people.accounts;
+package org.poo.bankdata.people.accounts;
 
-import org.poo.people.cards.Card;
+import org.poo.bankdata.people.cards.Card;
 import org.poo.fileio.CommandInput;
 
 import java.util.ArrayList;
 
 public class SavingsAccount extends Account {
     private double interestRate;
-
-    private static final int PERCENT = 100;
 
     public SavingsAccount(final String alias, final String iban, final double balance,
                           final String currency, final String accountType,
@@ -24,7 +22,7 @@ public class SavingsAccount extends Account {
 
     @Override
     public final void addInterest() {
-        setBalance(getBalance() + (interestRate / PERCENT) * getBalance());
+        setBalance(getBalance() + (interestRate / 100) * getBalance());
     }
 
     @Override

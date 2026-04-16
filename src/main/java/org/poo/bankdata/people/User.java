@@ -1,11 +1,11 @@
-package org.poo.people;
+package org.poo.bankdata.people;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.poo.fileio.UserInput;
-import org.poo.people.accounts.Account;
-import org.poo.people.cards.Card;
+import org.poo.bankdata.people.accounts.Account;
+import org.poo.bankdata.people.cards.Card;
 import org.poo.transactions.Transaction;
 import java.util.ArrayList;
 

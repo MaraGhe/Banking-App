@@ -2,7 +2,7 @@ package org.poo.commands.debug;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.commands.Command;
-import org.poo.people.User;
+import org.poo.bankdata.people.User;
 
 public class PrintTransactions implements Command {
     private User user;

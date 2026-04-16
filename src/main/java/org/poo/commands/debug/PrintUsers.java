@@ -4,7 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.bankdata.Bank;
 import org.poo.commands.Command;
-import org.poo.people.User;
+import org.poo.bankdata.people.User;
 
 public class PrintUsers implements Command {
     private Bank bank;

@@ -2,7 +2,7 @@ package org.poo.transactions;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.poo.people.accounts.Account;
+import org.poo.bankdata.people.accounts.Account;
 
 public class TransferTransaction extends Transaction {
     private double amount;

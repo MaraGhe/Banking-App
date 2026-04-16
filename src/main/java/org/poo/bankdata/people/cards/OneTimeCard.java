@@ -1,7 +1,7 @@
-package org.poo.people.cards;
+package org.poo.bankdata.people.cards;
 
-import org.poo.people.User;
-import org.poo.people.accounts.Account;
+import org.poo.bankdata.people.User;
+import org.poo.bankdata.people.accounts.Account;
 import org.poo.transactions.CreateCardTransaction;
 
 public class OneTimeCard extends Card {

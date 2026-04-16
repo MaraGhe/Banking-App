@@ -3,8 +3,8 @@ package org.poo.commands.reports;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.poo.people.User;
-import org.poo.people.accounts.Account;
+import org.poo.bankdata.people.User;
+import org.poo.bankdata.people.accounts.Account;
 import org.poo.transactions.OnlinePaymentTransaction;
 
 import java.util.ArrayList;

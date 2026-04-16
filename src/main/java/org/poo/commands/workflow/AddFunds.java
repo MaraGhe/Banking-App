@@ -1,14 +1,14 @@
 package org.poo.commands.workflow;
 
 import org.poo.commands.Command;
-import org.poo.moneyHandling.MoneyHandler;
-import org.poo.moneyHandling.ReceiveOperator;
-import org.poo.people.accounts.Account;
+import org.poo.visitorPattern.Visitor;
+import org.poo.visitorPattern.ReceiveVisitor;
+import org.poo.bankdata.people.accounts.Account;
 
 public class AddFunds implements Command {
     private Account account;
     private double amount;
-    private MoneyHandler operator = new ReceiveOperator();
+    private Visitor operator = new ReceiveVisitor();
 
     public AddFunds(final Account account, final double amount) {
         this.account = account;
@@ -17,6 +17,6 @@ public class AddFunds implements Command {
 
     @Override
     public final void execute() {
-        account.payOrReceive(operator, amount);
+        account.accept(operator, amount);
     }
 }

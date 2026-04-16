@@ -4,9 +4,9 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.bankdata.Bank;
 import org.poo.commands.workflow.*;
 import org.poo.fileio.CommandInput;
-import org.poo.people.User;
-import org.poo.people.accounts.Account;
-import org.poo.people.cards.Card;
+import org.poo.bankdata.people.User;
+import org.poo.bankdata.people.accounts.Account;
+import org.poo.bankdata.people.cards.Card;
 import org.poo.commands.debug.PrintUsers;
 import org.poo.commands.debug.PrintTransactions;
 import org.poo.commands.reports.ClassicReport;
@@ -15,20 +15,21 @@ import org.poo.transactions.*;
 
 import java.util.ArrayList;
 
-public class CommandHandler {
+public class CommandProcessor {
     private Bank bank;
+    private ArrayNode output;
 
-    public CommandHandler(final Bank bank) {
+    public CommandProcessor(final Bank bank, final ArrayNode output) {
         this.bank = bank;
+        this.output = output;
     }
 
     /**
      * Processes a CommandInputt object into the corresponding Command object
      * @param input the CommandInput object
-     * @param output where all output is stored
      * @return the corresponding Command object or null if it couldn't be created
      */
-    public Command createCommand(final CommandInput input, final ArrayNode output) {
+    public Command createCommand(final CommandInput input) {
         Transaction transaction;
         Transaction transaction1;
         Transaction transaction2;

@@ -2,11 +2,11 @@ package org.poo.commands.workflow;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.commands.Command;
-import org.poo.moneyHandling.MoneyHandler;
-import org.poo.moneyHandling.PayOperator;
-import org.poo.people.User;
-import org.poo.people.accounts.Account;
-import org.poo.people.cards.Card;
+import org.poo.visitorPattern.Visitor;
+import org.poo.visitorPattern.PaymentVisitor;
+import org.poo.bankdata.people.User;
+import org.poo.bankdata.people.accounts.Account;
+import org.poo.bankdata.people.cards.Card;
 import org.poo.transactions.OnlinePaymentTransaction;
 import org.poo.transactions.Transaction;
 
@@ -51,8 +51,8 @@ public class PayOnline implements Command {
                 } else {
                     user.addTransaction(transaction);
                     account.addPayment(((OnlinePaymentTransaction) transaction));
-                    MoneyHandler operator = new PayOperator();
-                    account.payOrReceive(operator, amount);
+                    Visitor operator = new PaymentVisitor();
+                    account.accept(operator, amount);
                     card.hasBeenUsed(transaction.getTimestamp());
                 }
             } else {

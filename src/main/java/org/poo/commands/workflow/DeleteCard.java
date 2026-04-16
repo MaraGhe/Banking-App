@@ -1,9 +1,9 @@
 package org.poo.commands.workflow;
 
 import org.poo.commands.Command;
-import org.poo.people.User;
-import org.poo.people.accounts.Account;
-import org.poo.people.cards.Card;
+import org.poo.bankdata.people.User;
+import org.poo.bankdata.people.accounts.Account;
+import org.poo.bankdata.people.cards.Card;
 import org.poo.transactions.Transaction;
 
 public class DeleteCard implements Command {

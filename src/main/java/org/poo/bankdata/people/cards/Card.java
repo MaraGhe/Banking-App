@@ -1,9 +1,9 @@
-package org.poo.people.cards;
+package org.poo.bankdata.people.cards;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.poo.people.User;
-import org.poo.people.accounts.Account;
+import org.poo.bankdata.people.User;
+import org.poo.bankdata.people.accounts.Account;
 import org.poo.utils.Utils;
 
 public class Card {
@@ -27,7 +27,7 @@ public class Card {
      * converts the card data into JSON format
      * @return an ObjectNode with the card information
      */
-    public ObjectNode toJson() {
+    public ObjectNode convertJson() {
         if (exists) {
             ObjectMapper mapper = new ObjectMapper();
             ObjectNode node = mapper.createObjectNode();

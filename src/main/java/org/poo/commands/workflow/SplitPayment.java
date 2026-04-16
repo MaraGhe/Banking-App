@@ -1,16 +1,17 @@
 package org.poo.commands.workflow;
 
 import org.poo.commands.Command;
-import org.poo.moneyHandling.MoneyHandler;
-import org.poo.moneyHandling.PayOperator;
-import org.poo.people.User;
-import org.poo.people.accounts.Account;
+import org.poo.visitorPattern.Visitable;
+import org.poo.visitorPattern.Visitor;
+import org.poo.visitorPattern.PaymentVisitor;
+import org.poo.bankdata.people.User;
+import org.poo.bankdata.people.accounts.Account;
 import org.poo.transactions.SplitPayErrorTransaction;
 import org.poo.transactions.SplitPayTransaction;
 
 import java.util.ArrayList;
 
-public class SplitPayment implements Command {
+public class SplitPayment implements Command, Visitable {
     private ArrayList<User> users;
     private ArrayList<Account> accounts;
     private ArrayList<Double> amounts;
@@ -42,13 +43,32 @@ public class SplitPayment implements Command {
         }
 
         if (!fail) {
-            MoneyHandler paymentOperator = new PayOperator();
             for (int i = 0; i < accounts.size(); i++) {
                 users.get(i).addTransaction(transactions.get(i));
-                Account account = accounts.get(i);
-                double amount = amounts.get(i);
             }
-            paymentOperator.operate(accounts, amounts);
+            Visitor paymentVisitor = new PaymentVisitor();
+            accept(paymentVisitor);
         }
     }
+
+    @Override
+    public final void accept(final Visitor visitor) {
+        visitor.visit(this);
+    }
+
+    @Override
+    public final void accept(final Visitor visitor, final double amount) {
+        for (Account account : accounts) {
+            visitor.visit(account, amount);
+        }
+    }
+
+    public final ArrayList<Account> getAccounts() {
+        return accounts;
+    }
+
+    public final ArrayList<Double> getAmounts() {
+        return amounts;
+    }
+
 }

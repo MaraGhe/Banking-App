@@ -2,9 +2,9 @@ package org.poo.commands.workflow;
 
 import org.poo.commands.Command;
 import org.poo.fileio.CommandInput;
-import org.poo.people.User;
-import org.poo.people.accounts.Account;
-import org.poo.people.accounts.SavingsAccount;
+import org.poo.bankdata.people.User;
+import org.poo.bankdata.people.accounts.Account;
+import org.poo.bankdata.people.accounts.SavingsAccount;
 import org.poo.transactions.Transaction;
 
 public class AddAccount implements Command {

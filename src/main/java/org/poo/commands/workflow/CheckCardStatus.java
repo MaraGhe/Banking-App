@@ -2,8 +2,8 @@ package org.poo.commands.workflow;
 
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import org.poo.commands.Command;
-import org.poo.people.User;
-import org.poo.people.cards.Card;
+import org.poo.bankdata.people.User;
+import org.poo.bankdata.people.cards.Card;
 import org.poo.transactions.Transaction;
 
 public class CheckCardStatus implements Command {
