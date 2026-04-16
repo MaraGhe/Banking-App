@@ -7,7 +7,7 @@ import java.util.List;
 
 @Data
 @NoArgsConstructor
-public final class CommerciantInput {
+public final class MerchantInput {
     private int id;
     private String description;
     private List<String> commerciants;
