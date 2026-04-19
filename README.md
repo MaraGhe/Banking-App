@@ -3,7 +3,7 @@ Author: Mara Gheorghe, Politehnica University of Bucharest
 The checker and the tests were provided by the Object-Oriented Programming team.
 
 ## Overview
-The first part of the assignment is about designing a program that stores and processes all basic data in a bank, including a history of transactions for each user. The program must also process different commands received in JSON format using the classes in "fileio"*, converting them into a Command object.
+The program stores and processes all basic data in a bank, including a history of transactions for each user. It must also process different commands received in JSON format using the classes in "fileio"*, converting them into a Command object.
 
 ## Structure
 
