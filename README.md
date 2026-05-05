@@ -1,6 +1,7 @@
 # README for Banking App Part 1
 Author: Mara Gheorghe, Politehnica University of Bucharest
-The checker and the tests were provided by the Object-Oriented Programming team.
+
+Thethe `fileio` and `utils` packages, the tests and the checker were provided by the Object-Oriented Programming team.
 
 ## Overview
 The program stores and processes all basic data in a bank, including a history of transactions for each user. It must also process different commands received in JSON format using the classes in "fileio"*, converting them into a Command object.
@@ -109,4 +110,4 @@ Each Transaction has:
    * a PaymentVisitor reduces the balance of account(s) by the amount(s) given
    * a ReceiveVisitor raises the balance of account(s) by the amount(s) given
 
- * - the "fileio" and "utils" packages, the tests and the checker were implemented by the OOP team 
+
